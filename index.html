@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El corazón del problema, es un problema del corazón — Sermón</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5f1eb;
+      --card: #ffffff;
+      --muted: #5d5047;
+      --accent: #8b4513;
+      --accent-2: #a0522d;
+      --accent-light: #f5e9e0;
+      --maxw: 1200px;
+      --shadow: 0 10px 30px rgba(139, 69, 19, 0.12);
+      --shadow-light: 0 6px 20px rgba(139, 69, 19, 0.06);
+      --border-radius: 12px;
+      --heart-color: #c41e3a;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #f0ebe5);
+      color: #2b2a27;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Header */
+    .church-header {
+      text-align: center;
+      padding: 25px 0;
+      border-bottom: 1px solid rgba(139, 69, 19, 0.2);
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .church-name {
+      font-family: Merriweather, serif;
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    
+    .church-motto {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .header-icon {
+      position: absolute;
+      top: 25px;
+      right: 20px;
+      color: var(--accent);
+      font-size: 24px;
+    }
+    
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(139, 69, 19, 0.01) 100%);
+      border-radius: var(--border-radius);
+      padding: 35px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-light);
+      border: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+    
+    .hero-content h1 {
+      font-family: Merriweather, serif;
+      font-size: 38px;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      line-height: 1.2;
+      position: relative;
+      padding-left: 20px;
+    }
+    
+    .hero-content h1:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 6px;
+      background-color: var(--heart-color);
+      border-radius: 3px;
+    }
+    
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-block;
+      padding: 5px 12px;
+      background-color: var(--accent-light);
+      border-radius: 20px;
+    }
+    
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+    
+    .scripture-reference {
+      background-color: rgba(139, 69, 19, 0.08);
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-style: italic;
+      border-left: 4px solid var(--accent);
+    }
+    
+    .hero-image {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+      height: 100%;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hero-image-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      flex-direction: column;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .placeholder-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+      color: var(--heart-color);
+    }
+    
+    /* Heart Animation */
+    .heart-beat {
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Magazine Layout */
+    .magazine-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    
+    @media (min-width: 992px) {
+      .magazine-layout {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(139, 69, 19, 0.1);
+      border-left-color: var(--accent);
+    }
+    
+    .heart-card {
+      border-left-color: var(--heart-color);
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    .card-number {
+      background: var(--accent);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 18px;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(139, 69, 19, 0.2);
+    }
+    
+    .heart-number {
+      background: var(--heart-color);
+    }
+    
+    .card-title {
+      font-family: Merriweather, serif;
+      font-size: 26px;
+      color: #2c3e50;
+      margin: 0;
+    }
+    
+    .card-subtitle {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: var(--accent);
+      margin: 20px 0 15px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .heart-subtitle {
+      color: var(--heart-color);
+      border-left-color: var(--heart-color);
+    }
+    
+    .card-content {
+      color: var(--muted);
+    }
+    
+    .card-content ul, .card-content ol {
+      padding-left: 25px;
+      margin-bottom: 20px;
+    }
+    
+    .card-content li {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    
+    /* Illustration sections */
+    .illustration-section {
+      margin-bottom: 25px;
+    }
+    
+    .illustration-title {
+      display: flex;
+      align-items: center;
+      font-family: Merriweather, serif;
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+    
+    .illustration-icon {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+    
+    /* Two-column layout for cards */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin: 25px 0;
+    }
+    
+    @media (min-width: 768px) {
+      .two-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    /* Quote */
+    .quote {
+      border-left: 4px solid var(--heart-color);
+      padding: 20px 25px;
+      margin: 25px 0;
+      background: linear-gradient(180deg, #fff 0%, rgba(196, 30, 58, 0.05) 100%);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+    
+    .quote-text {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    
+    .quote-reference {
+      text-align: right;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    /* Painting Illustration */
+    .painting-illustration {
+      background-color: rgba(139, 69, 19, 0.05);
+      border-radius: 10px;
+      padding: 25px;
+      margin: 25px 0;
+      border: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    .painting-title {
+      font-family: Merriweather, serif;
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .painting-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    @media (min-width: 768px) {
+      .painting-content {
+        flex-direction: row;
+        gap: 30px;
+      }
+    }
+    
+    .painting-text {
+      flex: 1;
+    }
+    
+    .painting-visual {
+      flex: 1;
+      text-align: center;
+    }
+    
+    .painting-icon {
+      font-size: 80px;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+    
+    /* Interactive Elements */
+    .interactive-element {
+      background: linear-gradient(135deg, #f8f0e9, #f5e9e0);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 25px 0;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    .interactive-element:hover {
+      background: linear-gradient(135deg, #f5e9e0, #ebd9cc);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(139, 69, 19, 0.1);
+    }
+    
+    .interactive-title {
+      font-family: Merriweather, serif;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      background: transparent;
+    }
+    
+    .sidebar-card {
+      background: var(--card);
+      border-radius: var(--border-radius);
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .sidebar-title {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .tag {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 3px 6px rgba(139, 69, 19, 0.2);
+    }
+    
+    .heart-tag {
+      background: linear-gradient(90deg, var(--heart-color), #d9534f);
+    }
+    
+    /* Heart Verse */
+    .heart-verse {
+      background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(139, 69, 19, 0.1));
+      border-radius: 10px;
+      padding: 20px;
+      margin: 25px 0;
+      text-align: center;
+      border: 1px solid rgba(196, 30, 58, 0.2);
+    }
+    
+    .heart-verse-text {
+      font-family: Merriweather, serif;
+      font-size: 20px;
+      color: var(--heart-color);
+      margin-bottom: 10px;
+    }
+    
+    /* Application Section */
+    .application-section {
+      margin-top: 40px;
+    }
+    
+    .application-item {
+      background: linear-gradient(180deg, #fff 0%, #f9f5f2 100%);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .application-text {
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      margin-top: 50px;
+      color: var(--muted);
+      font-size: 15px;
+      border-top: 1px solid rgba(139, 69, 19, 0.1);
+    }
+    
+    .author {
+      font-family: Merriweather, serif;
+      font-size: 18px;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+    
+    /* Heart Stats */
+    .heart-stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+    
+    .heart-stat-item {
+      padding: 20px;
+      flex: 1;
+      min-width: 150px;
+    }
+    
+    .heart-stat-number {
+      font-family: Merriweather, serif;
+      font-size: 36px;
+      color: var(--heart-color);
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .heart-stat-label {
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 767px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .hero {
+        padding: 25px 20px;
+      }
+      
+      .hero-content h1 {
+        font-size: 30px;
+      }
+      
+      .card {
+        padding: 25px 20px;
+      }
+      
+      .card-title {
+        font-size: 22px;
+      }
+      
+      .header-icon {
+        display: none;
+      }
+      
+      .heart-stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+    .delay-5 { animation-delay: 0.5s; opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Church Header -->
+    <header class="church-header">
+      <div class="church-name">Iglesia Bautista de Sola</div>
+      <div class="church-motto">Solo Cristo Salva</div>
+      <div class="header-icon">
+        <i class="fas fa-heart heart-beat"></i>
+      </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+      <div class="hero-content">
+        <div class="eyebrow">Sermón Expositivo</div>
+        <h1>El corazón del problema, es un problema del corazón</h1>
+        <p class="lead">Un estudio de Mateo 15:1-20 donde Jesús confronta la hipocresía religiosa y revela que la verdadera pureza no viene de rituales externos, sino de un corazón transformado.</p>
+        
+        <div class="scripture-reference">
+          <p><strong>Texto Base:</strong> Mateo 15:1-20</p>
+          <p><strong>Tema:</strong> Los rituales vs la pureza del corazón</p>
+        </div>
+        
+        <div class="interactive-element" onclick="scrollToSection('introduction')">
+          <div class="interactive-title">Comenzar Sermón</div>
+          <p>Explora cómo Jesús confronta las tradiciones humanas y señala al corazón como fuente de verdadera pureza</p>
+        </div>
+      </div>
+      
+      <div class="hero-image">
+        <div class="hero-image-placeholder">
+          <div class="placeholder-icon">
+            <i class="fas fa-heart heart-beat"></i>
+          </div>
+          <h3 style="color: white; margin-bottom: 10px;">Mateo 15:18-20</h3>
+          <p style="color: rgba(255,255,255,0.9);">"Pero lo que sale de la boca viene del corazón y contamina a la persona. Porque del corazón salen los malos pensamientos, los homicidios, los adulterios, la inmoralidad sexual, los robos, los falsos testimonios y las calumnias."</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Heart Stats -->
+    <div class="heart-stats fade-in delay-1">
+      <div class="heart-stat-item">
+        <div class="heart-stat-number">7</div>
+        <div class="heart-stat-label">Cosas que contaminan</div>
+      </div>
+      <div class="heart-stat-item">
+        <div class="heart-stat-number">2</div>
+        <div class="heart-stat-label">Partes del sermón</div>
+      </div>
+      <div class="heart-stat-item">
+        <div class="heart-stat-number">1</div>
+        <div class="heart-stat-label">Solución al problema</div>
+      </div>
+    </div>
+    
+    <!-- Magazine Layout -->
+    <div class="magazine-layout">
+      <main class="main-content">
+        <!-- Introduction -->
+        <section class="card fade-in delay-2" id="introduction">
+          <div class="card-header">
+            <div class="card-number heart-number">1</div>
+            <h2 class="card-title">Introducción: La Pintura Incompleta</h2>
+          </div>
+          <div class="card-content">
+            <p>Si pensamos en la Biblia como un cuadro, o una pintura, al momento de venir Jesús esta estaba incompleta. Los colores alegres y oscuros se entremezclaban, y era un misterio el fin de esta obra.</p>
+            
+            <div class="painting-illustration">
+              <div class="painting-title">La Ilustración de la Pintura</div>
+              <div class="painting-content">
+                <div class="painting-text">
+                  <p>El problema de la generación que recibió a Jesús, fue que ellos intentaron terminar el cuadro. Recibieron la ley y los profetas, recibieron una obra en proceso, y en vez de aguardar al maestro, torpemente entrelazaron sus ideas y sus trazos en esta obra.</p>
+                  <p>Pusieron gris donde iba azul, cambiaron tanto la obra, que al final no se parecía a lo que Dios había pintado. Con el tiempo, se adaptaron tanto a su pintura, que llegaron a amarla, y la amaron con tal esmero y dedicación, que se olvidaron del autor.</p>
+                </div>
+                <div class="painting-visual">
+                  <div class="painting-icon">
+                    <i class="fas fa-palette"></i>
+                  </div>
+                  <p>"Cuando el Pintor vino personalmente, y trató de explicarlo, lo crucificaron"</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="quote">
+              <div class="quote-text">"Este pueblo me honra con los labios, pero su corazón está lejos de mí. En vano me adoran; sus enseñanzas no son más que reglas humanas."</div>
+              <div class="quote-reference">Mateo 15:8-9</div>
+            </div>
+            
+            <p><strong>Proposición:</strong> Solo en Jesús se encuentra la verdadera pureza, esta no brota de los rituales externos, sino de un corazón limpio.</p>
+          </div>
+        </section>
+        
+        <!-- Part 1: Rituals -->
+        <section class="card heart-card fade-in delay-2">
+          <div class="card-header">
+            <div class="card-number heart-number">I</div>
+            <h2 class="card-title">Los rituales no pueden limpiar el corazón</h2>
+          </div>
+          <div class="card-content">
+            <div class="illustration-section">
+              <div class="illustration-title">
+                <i class="fas fa-hands-wash illustration-icon"></i>
+                <h3>La Tradición de los Ancianos</h3>
+              </div>
+              <p>Los fariseos venían de Jerusalén para cuestionar a Jesús: "¿Por qué quebrantan tus discípulos la tradición de los ancianos? ¡Comen sin cumplir primero el rito de lavarse las manos!" (Mateo 15:2).</p>
+              
+              <div class="two-columns">
+                <div>
+                  <h4>Ley Escrita vs Ley Oral</h4>
+                  <p>El pueblo de Israel tenía la ley escrita (la Palabra de Dios) y la ley oral (tradiciones humanas). Con el tiempo, la tradición oral adquirió el mismo valor que las Escrituras.</p>
+                </div>
+                
+                <div>
+                  <h4>Sistema de Contaminación</h4>
+                  <p>Los judíos desarrollaron un sistema complejo de pureza ceremonial: tocar un cadáver, comer animales impuros, pisar polvo de gentiles... todo causaba impureza ritual que requería complicados procesos de purificación.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="heart-verse">
+              <div class="heart-verse-text">"¿Y por qué ustedes quebrantan el mandamiento de Dios a causa de la tradición?"</div>
+              <div class="quote-reference">Mateo 15:3</div>
+            </div>
+            
+            <div class="illustration-section">
+              <h4 class="card-subtitle heart-subtitle">La Respuesta de Jesús</h4>
+              <p>Jesús no responde directamente a su pregunta. En cambio, los confronta con su hipocresía:</p>
+              
+              <ul>
+                <li><strong>Contradicción:</strong> "Dios dijo... pero ustedes dicen..."</li>
+                <li><strong>Ejemplo del Corbán:</strong> Los judíos crearon una tradición (Corbán) que les permitía dedicar sus bienes a Dios para evitar ayudar a sus padres, violando el mandamiento de honrar padre y madre.</li>
+                <li><strong>Acusación:</strong> "Así por causa de la tradición anulan ustedes la palabra de Dios. ¡Hipócritas!"</li>
+              </ul>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent('ritual-application')">
+              <div class="interactive-title">Ilustración: Saúl y los Sacrificios</div>
+              <p>1 Samuel 15 muestra cómo los rituales no sustituyen la obediencia</p>
+              <div id="ritual-application" style="display: none; margin-top: 20px; padding: 15px; background-color: rgba(139, 69, 19, 0.05); border-radius: 8px;">
+                <p>Dios ordenó a Saúl destruir completamente a los amalecitas, pero Saúl preservó lo mejor del ganado para sacrificios. Cuando Samuel le confronta, Saúl dice: "He guardado lo mejor para ofrecer sacrificios a Jehová". La respuesta de Dios es clara: "El Señor se complace en la obediencia, más que en los sacrificios" (1 Samuel 15:22). Para Saúl, la religión no era más que una excusa para la rebelión.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Part 2: Heart -->
+        <section class="card heart-card fade-in delay-3">
+          <div class="card-header">
+            <div class="card-number heart-number">II</div>
+            <h2 class="card-title">Lo que sale del hombre es lo que contamina al hombre</h2>
+          </div>
+          <div class="card-content">
+            <div class="illustration-section">
+              <div class="illustration-title">
+                <i class="fas fa-heart-circle-bolt illustration-icon"></i>
+                <h3>El Verdadero Origen de la Contaminación</h3>
+              </div>
+              
+              <div class="quote">
+                <div class="quote-text">"Lo que contamina a una persona no es lo que entra en la boca sino lo que sale de ella. [...] lo que sale de la boca viene del corazón y contamina a la persona."</div>
+                <div class="quote-reference">Mateo 15:11, 18</div>
+              </div>
+              
+              <p>Jesús cambia radicalmente el paradigma: el centro de la contaminación no está en lo externo, sino en el corazón. Los fariseos hacían la pregunta correcta ("¿cómo puedo purificarme?") pero daban la respuesta incorrecta (rituales externos).</p>
+            </div>
+            
+            <div class="two-columns">
+              <div>
+                <h4>La Lista de Jesús</h4>
+                <p>Jesús enumera lo que verdaderamente contamina:</p>
+                <ul>
+                  <li>Malos pensamientos</li>
+                  <li>Homicidios</li>
+                  <li>Adulterios</li>
+                  <li>Inmoralidad sexual</li>
+                  <li>Robos</li>
+                  <li>Falsos testimonios</li>
+                  <li>Calumnias</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4>Religión vs Cristianismo</h4>
+                <ul>
+                  <li><strong>Religión:</strong> Hombre intentando acercarse a Dios mediante rituales y esfuerzo humano.</li>
+                  <li><strong>Cristianismo:</strong> Dios hecho hombre, muriendo en la cruz para salvar a quienes no podían salvarse.</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent('sermon-mount')">
+              <div class="interactive-title">Relación con el Sermón del Monte</div>
+              <p>Cómo Jesús enfatiza la importancia del corazón</p>
+              <div id="sermon-mount" style="display: none; margin-top: 20px; padding: 15px; background-color: rgba(139, 69, 19, 0.05); border-radius: 8px;">
+                <p>En Mateo 5, Jesús profundiza la ley: "Ustedes oyeron que fue dicho: No cometerás adulterio. Pero yo les digo que cualquiera que mira a una mujer y la codicia ya ha cometido adulterio con ella en el corazón" (Mateo 5:27-28). La ley de Jesús juzga las intenciones del corazón, no solo las acciones externas.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- New Heart -->
+        <section class="card fade-in delay-4">
+          <div class="card-header">
+            <div class="card-number heart-number">3</div>
+            <h2 class="card-title">La Solución: Un Nuevo Corazón</h2>
+          </div>
+          <div class="card-content">
+            <div class="illustration-section">
+              <div class="illustration-title">
+                <i class="fas fa-heart-circle-plus illustration-icon"></i>
+                <h3>La Promesa de Dios</h3>
+              </div>
+              
+              <div class="quote">
+                <div class="quote-text">"Les daré un nuevo corazón, y les infundiré un espíritu nuevo; les quitaré ese corazón de piedra que ahora tienen, y les pondré un corazón de carne."</div>
+                <div class="quote-reference">Ezequiel 36:26</div>
+              </div>
+              
+              <p>Si el problema está en el corazón, la solución también debe estar en el corazón. Dios promete en el nuevo pacto dar a su pueblo un nuevo corazón.</p>
+              
+              <div class="two-columns">
+                <div>
+                  <h4>El Nuevo Nacimiento</h4>
+                  <p>La Biblia llama a esto el nuevo nacimiento (Juan 3:3). "De modo que si alguno está en Cristo, nueva criatura es; las cosas viejas pasaron, he aquí todas son hechas nuevas" (2 Corintios 5:17).</p>
+                </div>
+                
+                <div>
+                  <h4>En Cristo</h4>
+                  <p>Solo en Cristo el pecador puede encontrar libertad del pecado que ha endurecido su corazón. En el creyente, un nuevo corazón ha comenzado a latir.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="painting-illustration">
+              <div class="painting-title">El Cuadro Completo</div>
+              <div class="painting-content">
+                <div class="painting-text">
+                  <p>Jesús es el cumplimiento de la ley y los profetas. Todos los sacrificios y rituales imperfectos, que no podían purificar al hombre, eran sombras que apuntaban a Cristo.</p>
+                  <p>Juan lo vio claramente: "¡He aquí el Cordero de Dios que quita el pecado del mundo!" (Juan 1:29). Jesús terminó de pintar el cuadro incompleto de la historia de Dios.</p>
+                </div>
+                <div class="painting-visual">
+                  <div class="painting-icon">
+                    <i class="fas fa-cross"></i>
+                  </div>
+                  <p>"En el sacrificio de Cristo, hecho una sola vez y para siempre, hemos sido perfeccionados para siempre"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Application -->
+        <section class="card fade-in delay-4">
+          <div class="card-header">
+            <div class="card-number heart-number">4</div>
+            <h2 class="card-title">Aplicación a Nuestras Vidas</h2>
+          </div>
+          <div class="card-content">
+            <div class="application-section">
+              <p>La generación del siglo XXI ha cometido el mismo error de la generación del siglo primero. Hoy tenemos el cuadro completo, toda la revelación de Dios, y sin embargo seguimos cambiando la Palabra de Dios por nuestras tradiciones.</p>
+              
+              <div class="application-item">
+                <div class="application-text">1. El Peligro de la Tradición en la Iglesia</div>
+                <p>"El púlpito debe ir en el centro, el pastor tiene que usar corbata, en el templo no se puede comer..." Una cosa es lo que la Biblia dice, y otra es lo que nosotros decimos y solemos hacer. Muchas veces nuestras tradiciones nos privan de guardar la ley de Dios.</p>
+              </div>
+              
+              <div class="application-item">
+                <div class="application-text">2. Idolatría del Sistema Religioso</div>
+                <p>Como los fariseos, podemos crear un Dios a nuestra imagen: un Dios tolerante, un Dios que me acompaña a hacer las cosas mal, un Dios que puede ser creído a mi manera. El problema es que ese Dios no es el Dios verdadero, no es el Dios de la Biblia, no puede salvar.</p>
+              </div>
+              
+              <div class="application-item">
+                <div class="application-text">3. Hipocresía Religiosa</div>
+                <p>Es posible decir las cosas correctas, estando en el lugar correcto, haciendo los ritos correctos, y aun así no agradar a Dios. Es posible estar cerca de la iglesia de Dios y estar lejos del Dios de la iglesia.</p>
+              </div>
+              
+              <div class="interactive-element" onclick="toggleContent('personal-application')">
+                <div class="interactive-title">Preguntas para Reflexión Personal</div>
+                <p>Haz clic para ver preguntas que examinan nuestro corazón</p>
+                <div id="personal-application" style="display: none; margin-top: 20px; text-align: left;">
+                  <ul>
+                    <li>¿Estás más preocupado por cómo te ven los demás o por cómo te ve Dios?</li>
+                    <li>¿Tus tradiciones religiosas han reemplazado la obediencia a la Palabra de Dios?</li>
+                    <li>¿Has nacido de nuevo, o simplemente sigues rituales externos?</li>
+                    <li>¿Buscas la aprobación de la comunidad religiosa o la aprobación de Dios?</li>
+                    <li>¿Reconoces que el problema del pecado está en tu corazón, no en tus circunstancias?</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Conclusion -->
+        <section class="card fade-in delay-5">
+          <div class="card-header">
+            <div class="card-number heart-number">5</div>
+            <h2 class="card-title">Conclusión: El Llamado a un Corazón Nuevo</h2>
+          </div>
+          <div class="card-content">
+            <div class="quote">
+              <div class="quote-text">"Si no eres creyente, aun estando en la iglesia, si no has nacido de nuevo, si tu pureza es externa, si lo único que te sostiene aquí es la religión, hay una advertencia horrible para ti..."</div>
+            </div>
+            
+            <p>"Todo árbol que el Padre no ha plantado será arrancado de raíz" (Mateo 15:13). Los religiosos irán al infierno, solo los creyentes irán al cielo. La única esperanza de un religioso es la misma de un ateo: mirar a Jesús.</p>
+            
+            <div class="heart-verse">
+              <div class="heart-verse-text">"Hoy debes decidir si limpiarás el exterior, o el interior. Él no murió por tus apariencias, murió por tus pecados."</div>
+            </div>
+            
+            <p>El verdadero cambio en el cristianismo viene de adentro, no se basa en el ritual, sino en la relación con Dios. Tú no puedes limpiarte; si bien nuestro mal viene de adentro, lo que puede limpiarnos viene de afuera, y es Cristo el Señor.</p>
+            
+            <div class="interactive-element" onclick="scrollToSection('introduction')">
+              <div class="interactive-title">Decisión Final</div>
+              <p>¿Recibirás a este Jesús, y dejarás que Él limpie tu interior?</p>
+            </div>
+          </div>
+        </section>
+      </main>
+      
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-card fade-in delay-1">
+          <h3 class="sidebar-title">Estructura del Sermón</h3>
+          <ul>
+            <li>Introducción: La pintura incompleta</li>
+            <li>I. Los rituales no pueden limpiar el corazón</li>
+            <li>II. Lo que sale del corazón contamina</li>
+            <li>Solución: Un nuevo corazón</li>
+            <li>Aplicación a nuestras vidas</li>
+            <li>Conclusión: El llamado</li>
+          </ul>
+        </div>
+        
+        <div class="sidebar-card fade-in delay-2">
+          <h3 class="sidebar-title">Conceptos Clave</h3>
+          <div class="tags">
+            <div class="tag heart-tag">Corazón</div>
+            <div class="tag">Pureza</div>
+            <div class="tag">Rituales</div>
+            <div class="tag">Tradición</div>
+            <div class="tag">Hipocresía</div>
+            <div class="tag">Fariseos</div>
+            <div class="tag">Nuevo Nacimiento</div>
+            <div class="tag heart-tag">Nuevo Corazón</div>
+          </div>
+        </div>
+        
+        <div class="sidebar-card fade-in delay-3">
+          <h3 class="sidebar-title">Textos Relacionados</h3>
+          <ul>
+            <li>Mateo 5:21-30 (Sermón del Monte)</li>
+            <li>Marcos 7:1-23 (Paralelo)</li>
+            <li>Jeremías 17:9 (Engañoso corazón)</li>
+            <li>Ezequiel 36:26 (Corazón nuevo)</li>
+            <li>1 Samuel 15 (Saúl y los sacrificios)</li>
+            <li>Salmo 51:10 (Crea en mí corazón limpio)</li>
+          </ul>
+        </div>
+        
+        <div class="sidebar-card fade-in delay-4">
+          <h3 class="sidebar-title">Ilustraciones</h3>
+          <p><strong>La Pintura:</strong> La historia de Dios como una pintura incompleta que los fariseos intentaron terminar.</p>
+          <p><strong>El Corbán:</strong> Tradición judía para evitar ayudar a los padres.</p>
+          <p><strong>Saúl:</strong> Cómo los sacrificios no sustituyen la obediencia.</p>
+          <p><strong>Cuadro Completo:</strong> Jesús como cumplimiento de la ley.</p>
+        </div>
+      </aside>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer fade-in delay-5">
+      <p>Iglesia Bautista de Sola — Solo Cristo Salva</p>
+      <p>Sermón: "El corazón del problema, es un problema del corazón"</p>
+      <div class="author">Rolando Y. Desdín García</div>
+      <p style="margin-top: 15px; font-size: 14px; color: #888;">"No es lo mismo guardar reglas, que guardar el corazón."</p>
+    </footer>
+  </div>
+
+  <script>
+    // Función para desplazarse suavemente a una sección
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+    
+    // Función para mostrar/ocultar contenido adicional
+    function toggleContent(elementId) {
+      const element = document.getElementById(elementId);
+      if (element.style.display === 'none' || element.style.display === '') {
+        element.style.display = 'block';
+      } else {
+        element.style.display = 'none';
+      }
+    }
+    
+    // Añadir interactividad a las tarjetas
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.card');
+      
+      cards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          // Solo activar si no se hizo clic en un elemento interactivo interno
+          if (!e.target.closest('.interactive-element')) {
+            this.classList.toggle('expanded');
+          }
+        });
+      });
+      
+      // Añadir animaciones al hacer scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+          }
+        });
+      }, observerOptions);
+      
+      // Observar elementos con clase fade-in pero que aún no se han mostrado
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
